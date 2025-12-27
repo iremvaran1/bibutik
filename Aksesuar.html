@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aksesuar</title>
+    <link rel="stylesheet" href="aksesuar.css">
+</head>
+<body>
+    <header>
+    </header>
+
+    <div class="kategoriler">
+        <div class="kategori">
+            <h2>Takı</h2>
+            <a href="taki.html">
+                <img src="img/kolye1.png" alt="Takı">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Saat</h2>
+            <a href="saat.html">
+                <img src="img/saat.png" alt="Saat">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Gözlük</h2>
+            <a href="gozluk.html">
+                <img src="img/gozluk1.png" alt="Gözlük">
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript Kodu -->
+    <script>
+        window.addEventListener('scroll', function() {
+            var kategoriler = document.querySelector('.kategoriler');
+            var scrollPosition = window.scrollY;
+
+            // Sayfa 200px kadar kaydırıldığında kategoriler görünür olsun
+            if (scrollPosition > 200) {
+                kategoriler.style.opacity = 1;  
+                kategoriler.style.transform = 'translateY(0)'; // Yukarı doğru kaydır
+            } else {
+                kategoriler.style.opacity = 0;  // Gizle
+                kategoriler.style.transform = 'translateY(100px)'; // Aşağıda bırak
+            }
+        });
+    </script>
+
+</body>
+</html>

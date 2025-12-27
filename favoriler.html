@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Favorilerim</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="favoriler.css" />
+  <style>
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin-top: 10px;
+    }
+
+    .urun p {
+      color: #333;
+      font-weight: bold;
+    }
+
+    .butonlar button {
+      padding: 10px;
+      background-color: rgb(76, 14, 14);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+    /* Sabit Üst Butonlar */
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    
+  </style>
+</head>
+<body>
+    <script>
+        function favorilereEkle(button) {
+          button.classList.toggle('favori');
+          const icon = button.querySelector('i');
+          if (button.classList.contains('favori')) {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+          } else {
+            icon.classList.remove('fa-solid');
+            icon.classList.add('fa-regular');
+          }
+        }
+    
+        function sepeteEkle(urunAdi, fiyat) {
+          alert(`${urunAdi} sepete eklendi! Fiyat: ₺${fiyat}`);
+        }
+      </script>
+    
+  <h1>Favorilerim</h1>
+  <div id="favoriler-listesi" class="urunler"></div>
+
+  <div class="sabit-buton">
+    <a href="sepet.html">🛒 Sepetim</a>
+            <a href="siparis.html">Siparişlerim</a>
+
+  </div>
+
+  <script>
+   function sepeteEkle(urunAdi, fiyat) {
+    let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+    let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+    if (mevcutUrun) {
+      mevcutUrun.adet += 1;
+    } else {
+      sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+    }
+    localStorage.setItem("sepet", JSON.stringify(sepet));
+    alert(urunAdi + " sepete eklendi!");
+  }
+
+
+   // Favorileri Yükle
+const favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+const favorilerListesi = document.getElementById('favoriler-listesi');
+
+if (favoriler.length === 0) {
+  favorilerListesi.innerHTML = "<p>Henüz favori ürününüz yok.</p>";
+} else {
+  favoriler.forEach(urun => {
+   favorilerListesi.innerHTML += `
+  <div class="urun">
+    <img src="${urun.resim}" alt="${urun.baslik}" />
+    <h3>${urun.baslik}</h3>
+    <p>${urun.fiyat} ₺</p>
+    <div class="butonlar">
+<button onclick="sepeteEkle('${urun.baslik}', ${parseFloat(urun.fiyat)})">🛒 Sepete Ekle</button>
+      <button onclick="favorilerdenKaldir('${urun.baslik}')">❌ Kaldır</button>
+    </div>
+  </div>`;
+;
+  });
+}
+
+  function favorilerdenKaldir(baslik) {
+    let favoriler = JSON.parse(localStorage.getItem("favoriler")) || [];
+    favoriler = favoriler.filter(urun => urun.baslik !== baslik);
+    localStorage.setItem("favoriler", JSON.stringify(favoriler));
+    location.reload(); // Sayfayı yenileyerek güncel listeyi göster
+  }
+
+  </script>
+</body>
+</html>

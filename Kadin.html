@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kadın Giyim</title>
+    <link rel="stylesheet" href="kadin.css">
+</head>
+<body>
+    <header>
+    </header>
+
+    <div class="kategoriler">
+        <div class="kategori">
+            <h2>Elbise</h2>
+            <a href="elbise.html">
+                 <img src="img/elbise1.jpeg" alt="Elbise">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Etek</h2>
+            <a href="etek.html">
+                <img src="img/etek.png" alt="Etek">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Tişört</h2>
+            <a href="tisort.html">
+                <img src="img/tisort.png" alt="Tişört">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Pantolon</h2>
+            <a href="pantolon.html">
+                <img src="img/pantolon.png" alt="Pantolon">
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript Kodu -->
+    <script>
+       
+        window.addEventListener('scroll', function() {
+            var kategoriler = document.querySelector('.kategoriler');
+            var scrollPosition = window.scrollY;
+
+           
+            if (scrollPosition > 200) {
+                kategoriler.style.opacity = 1;  // Görünür yap
+                kategoriler.style.transform = 'translateY(0)'; 
+            } else {
+                kategoriler.style.opacity = 0;  // Gizle
+                kategoriler.style.transform = 'translateY(100px)'; // Aşağıda bırak
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="tisort.css">
+  <style>
+    header h1 {
+      color: black;
+      text-align: center;
+      margin-top: 30px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    /* Ürünler bölümünü grid ile düzenle */
+    .urunler {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 sütunlu düzen */
+      gap: 40px;
+      margin: 50px auto;
+      max-width: 1200px;
+    }
+
+    .urun {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin: 10px 0;
+    }
+
+    .urun p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .butonlar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .butonlar button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background-color: rgb(125, 9, 9);
+      color: rgb(246, 244, 244);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+/* Kalp butonu */
+.favori-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgb(255, 255, 255);
+      border: none;
+      border-radius: 50%;
+      font-size: 28px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgb(0, 0, 0);
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .favori-btn.favori {
+      color: rgb(200, 20, 20);
+    }
+
+    /* Sabit Üst Butonlar */
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    .hero{position:relative;overflow:hidden;height:300px;margin-top:16px}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+    .hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7)}
+    .hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;z-index:1}
+    .hero-content h2{font-size:2.5rem;margin-bottom:8px}
+    .hero-content p{font-size:1.1rem;margin-bottom:16px}
+    .hero-content .btn{background:var(--primary);color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;transition:background var(--transition)}
+    .hero-content .btn:hover{background:#e06e00}
+     
+  </style>
+</head>
+
+<body>
+
+  <script>
+    function favorilereEkle(button) {
+      button.classList.toggle('favori');
+      const icon = button.querySelector('i');
+      if (button.classList.contains('favori')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+      }
+    }
+
+    function sepeteEkle(urunAdi, fiyat) {
+      alert(`${urunAdi} sepete eklendi! Fiyat: ₺${fiyat}`);
+    }
+  </script>
+  
+  <!-- Filtreleme Çubuğu -->
+  <div class="filtre-container">
+    <label for="kategori">Filtrele:</label>
+    <select id="kategori" onchange="filtrele()">
+      <option value="tum">Tüm Ürünler</option>
+      <option value="Gold">Gold kordon</option>
+       <option value="Gümüş">Gümüş kordon</option>
+               
+
+    </select>
+  </div>
+<!-- Sabit Butonlar -->
+<div class="sabit-buton">
+  <a href="favoriler.html">❤️ Favorilerim</a>
+  <a href="sepet.html">🛒 Sepetim</a>
+  <a href="siparis.html">Siparişlerim</a>
+ 
+
+</div>
+
+
+  <section class="hero">
+    
+    <div class="hero-content">
+      <h2>Dev İndirimler Başladı!</h2>
+      <p>Yüzlerce üründe %10-%70'e varan fırsatlar seni bekliyor.</p>
+    </div>
+  </section>
+<body>
+    
+  
+
+  <header>
+    <h1>Saat Modelleri</h1>
+  </header>
+
+  <div class="urunler">
+    <!-- Ürün 1 -->
+    <div class="urun"data-kategori="Gold">
+      <img src="img/saat.png" alt="Yılan saat" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Yılan saat</h3>
+      <p>₺299</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Yılan saat', 299)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 2 -->
+    <div class="urun"data-kategori="Gold">
+      <img src="img/saat1.png" alt="Bileklik ve saat seti" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Bileklik ve saat seti</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Bileklik ve saat seti', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 3 -->
+    <div class="urun"data-kategori="Gold">
+      <img src="img/saat2.png" alt="Vintage Gold Oval Saat" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Vintage Gold Oval Saat</h3>
+      <p>₺399</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Vintage Gold Oval Saat', 399)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 4 -->
+    <div class="urun"data-kategori="Gold">
+      <img src="img/saat3.png" alt="Zincirli saat" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Zincirli saat</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Zincirli saat', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 5 -->
+    <div class="urun"data-kategori="Gümüş">
+      <img src="img/saat4png.jpeg" alt="Kremrengi ve Gümüş Buluşması zarif saat" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Kremrengi ve Gümüş Buluşması zarif saat</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Kremrengi ve Gümüş Buluşması zarif saat', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 6 -->
+    <div class="urun"data-kategori="Gümüş">
+      <img src="img/saat5.png" alt="Şık Kadın Kol Saati" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Şık Kadın Kol Saati</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Şık Kadın Kol Saati', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+ 
+
+
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat6.png" alt="Pembe Kadın Kol Saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Pembe Kadın Kol Saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Pembe Kadın Kol Saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat7.png" alt="Şeffaf Kordon Siyah Kol Saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Şeffaf Kordon Siyah Kol Saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Şeffaf Kordon Siyah Kol Saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat8.png" alt="Mor camlı Gold Kol Saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Mor camlı Gold Kol Saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Mor camlı Gold Kol Saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat9.png" alt="Gümüş Şık Kol Saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gümüş Şık Kol Saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gümüş Şık Kol Saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat10.png" alt="Gold Yuvarlak kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gold Yuvarlak kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gold Yuvarlak kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat11.png" alt="Kahverengi Kare Kol saati " />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Kahverengi Kare Kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Kahverengi Kare Kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat12.png" alt="Gümüş Mavi Kare Kol Saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gümüş Mavi Kare Kol Saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gümüş Mavi Kare Kol Saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat13.png" alt="Gold Gümüş Karışımlı Örgü kordonlu kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gold Gümüş Karışımlı Örgü kordonlu kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gold Gümüş Karışımlı Örgü kordonlu kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat14.png" alt="Zümrüt camlı kol saaati Gold" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Zümrüt camlı kol saaati Gold</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Zümrüt camlı kol saaati Gold', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat15.png" alt="Kare vintage Gold kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Kare vintage Gold kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Kare vintage Gold kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat16.png" alt="Gümüş kordonlu Yeşil kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gümüş kordonlu Yeşil kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gümüş kordonlu Yeşil kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat17.png" alt="Zincirli kol saati Gold" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Zincirli kol saati Gold</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Zincirli kol saati Gold', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat18.png" alt="Kol saati bileklik set" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Kol saati bileklik set</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Kol saati bileklik set', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat19.png" alt="Yeşil Gümüş uyumu" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Yeşil Gümüş uyumu</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Yeşil Gümüş uyumu', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat20.jpeg" alt="Gümüş ince zarif kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gümüş ince zarif kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gümüş ince zarif kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat21.png" alt=" Gümüş Klasik Kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3> Gümüş Klasik Kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle(' Gümüş Klasik Kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat22.png" alt="Gold ince kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gold ince kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gold ince kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat23.png" alt="Kare vintage Gümüş" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Kare vintage Gümüş</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Kare vintage Gümüş', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat24.png" alt="Gold Bileklik Kol saati seti" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gold Bileklik Kol saati seti</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gold Bileklik Kol saati seti', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat25.png" alt="Gold Bileklik Kol saati seti" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gold Bileklik Kol saati seti</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gold Bileklik Kol saati seti', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat26.png" alt="Kalpli gümüş kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Kalpli gümüş kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Kalpli gümüş kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat27.png" alt="rose gold" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>rose gold</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('rose gold', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gold">
+    <img src="img/saat28.png" alt="Gold yuvarlak kol saati" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gold yuvarlak kol saati</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gold yuvarlak kol saati', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun"data-kategori="Gümüş">
+    <img src="img/saat29.png" alt="Gümüş işleme tasarım saat" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Gümüş işleme tasarım saat</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Gümüş işleme tasarım saat', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+
+   
+  <script> 
+   function filtrele() {
+      const secilenKategori = document.getElementById("kategori").value;
+      const urunler = document.querySelectorAll(".urun");
+
+      urunler.forEach(urun => {
+        const kategori = urun.getAttribute("data-kategori");
+
+        if (secilenKategori === "tum" || kategori === secilenKategori) {
+          urun.style.display = "block";
+        } else {
+          urun.style.display = "none";
+        }
+      });
+    }
+  function sepeteEkle(urunAdi, fiyat) {
+  let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+
+  // Eğer ürün zaten varsa adet artır
+  let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+  if (mevcutUrun) {
+    mevcutUrun.adet += 1;
+  } else {
+    sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+  }
+
+  localStorage.setItem("sepet", JSON.stringify(sepet));
+  alert(urunAdi + " sepete eklendi!");
+}
+
+
+function favorilereEkle(button) {
+    const urunDiv = button.closest('.urun');
+    const baslik = urunDiv.querySelector('h3').innerText;
+    const fiyat = urunDiv.querySelector('p').innerText;
+    const resim = urunDiv.querySelector('img').src;
+
+    // Kalp ikonunu kırmızı yapmak için class toggle
+    button.classList.toggle('favori');
+    button.querySelector('i').classList.toggle('fa-solid');
+    button.querySelector('i').classList.toggle('fa-regular');
+
+    const urun = { baslik, fiyat, resim };
+
+    // Mevcut favoriler
+    let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+
+    // Ürün zaten varsa çıkar, yoksa ekle
+    const index = favoriler.findIndex(u => u.baslik === baslik);
+    if (index > -1) {
+        favoriler.splice(index, 1); // çıkar
+    } else {
+        favoriler.push(urun); // ekle
+    }
+
+    localStorage.setItem('favoriler', JSON.stringify(favoriler));
+}
+ 
+ 
+
+  </script>
+</body>
+</html>

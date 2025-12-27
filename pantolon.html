@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pantolon Modelleri</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="tisort.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header h1 {
+      color: black;
+      text-align: center;
+      margin-top: 30px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .urunler-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 20px;
+    }
+    
+    .urunler {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin: 10px 0;
+    }
+
+    .urun p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .butonlar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .butonlar button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background-color: rgb(125, 9, 9);
+      color: rgb(246, 244, 244);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+
+    .favori-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 28px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .favori-btn.favori {
+      color: red;
+    }
+
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    .hero{position:relative;overflow:hidden;height:300px;margin-top:16px}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+    .hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7)}
+    .hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;z-index:1}
+    .hero-content h2{font-size:2.5rem;margin-bottom:8px}
+    .hero-content p{font-size:1.1rem;margin-bottom:16px}
+    .hero-content .btn{background:var(--primary);color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;transition:background var(--transition)}
+    .hero-content .btn:hover{background:#e06e00}
+     
+  </style>
+</head>
+
+<body>
+
+  <script>
+    function favorilereEkle(button) {
+      button.classList.toggle('favori');
+      const icon = button.querySelector('i');
+      if (button.classList.contains('favori')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+      }
+    }
+
+    function sepeteEkle(urunAdi, fiyat) {
+      alert(urunAdi + " sepete eklendi! Fiyat: ₺" + fiyat);
+    }
+  </script>
+
+  <!-- Filtreleme Çubuğu -->
+  <div class="filtre-container">
+    <label for="kategori">Filtrele:</label>
+    <select id="kategori" onchange="filtrele()">
+      <option value="tum">Tüm Ürünler</option>
+      <option value="pantolon">pantolon</option>
+       <option value="sort">şort</option>
+              <option value="sortetek">şort etek</option>
+
+ 
+
+    </select>
+  </div>
+  <!-- Sabit Butonlar -->
+  <div class="sabit-buton">
+    <a href="favoriler.html">❤ Favorilerim</a>
+    <a href="sepet.html">🛒 Sepetim</a>
+            <a href="siparis.html">Siparişlerim</a>
+
+  </div>
+
+  <section class="hero">
+    
+    <div class="hero-content">
+      <h2>Dev İndirimler Başladı!</h2>
+      <p>Yüzlerce üründe %10-%70'e varan fırsatlar seni bekliyor.</p>
+    </div>
+  </section>
+  <header>
+    <h1>Pantolon Modelleri</h1>
+  </header>
+
+  <div class="urunler-container"> 
+    <div class="urunler">
+      <!-- Pantolon 1 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon1.jpeg" alt="Beyaz Palazzo Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Palazzo Pantolon</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Palazzo Pantolon', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 2 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon2.jpeg" alt="Bej Chino Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Bej Chino Pantolon</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Bej Chino Pantolon', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 3 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon3.jpeg" alt="Mavi Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mavi Kot Pantolon</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mavi Kot Pantolon', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 4 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon4.jpeg" alt="Siyah Kargo Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Kargo Pantolon</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Kargo Pantolon', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 5 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon5.jpeg" alt="Slim Fit Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Slim Fit Kot Pantolon</h3>
+        <p>₺799</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Slim Fit Kot Pantolon', 799)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 6 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon6.jpeg" alt="Bej Palazzo Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Bej Palazzo Pantolon</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Bej Palazzo Pantolon', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 7 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon7.jpeg" alt="Bej Kumaş Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Bej Kumaş Pantolon</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Bej Kumaş Pantolon', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 8 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon8.jpeg" alt="Siyah Linen Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Linen Pantolon</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Linen Pantolon', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 9 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon9.jpeg" alt="Kırmızı Yüksek Bel Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kırmızı Yüksek Bel Pantolon</h3>
+        <p>₺699</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kırmızı Yüksek Bel Pantolon', 699)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 10 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort1.jpeg" alt="Kısa Kot Şort Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kısa Kot Şort Pantolon</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kısa Kot Şort Pantolon', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 11 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort2.jpeg" alt="Yeşil Keten Şort" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Yeşil Keten Şort</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Yeşil Keten Şort', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 12 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort8.jpeg" alt="Pembe Kemerli Şort" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Pembe Kemerli Şort</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Pembe Kemerli Şort', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 13 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort7.jpeg" alt="Kırmızı Şort" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kırmızı Şort</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kırmızı Şort', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 14 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort3.jpeg" alt="Haki Kot Şort" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Haki Kot Şort</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Haki Kot Şort', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 15 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort4.jpeg" alt="Siyah Kısa Şort" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Kısa Şort</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Kısa Şort', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 16 -->
+      <div class="urun"data-kategori="sort">
+        <img src="img/sort5.jpeg" alt="Beyaz Şort" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Şort</h3>
+        <p>₺699</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Şort', 699)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 17 -->
+      <div class="urun"data-kategori="sortetek">
+        <img src="img/sort6.jpeg" alt="Pembe Şort Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Pembe Şort Etek</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Pembe Şort Etek', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 18 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon18.jpeg" alt="Beyaz Palazzo Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Palazzo Pantolon</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Palazzo Pantolon', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 19 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon19.jpeg" alt="İspanyol Paça Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>İspanyol Paça Kot Pantolon</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('İspanyol Paça Kot Pantolon', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 20 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon20.jpeg" alt="Bol Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Bol Kot Pantolon</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Bol Kot Pantolon', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 21 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon21.jpeg" alt="Siyah Keten Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Keten Pantolon</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Keten Pantolon', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 22 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon22.jpeg" alt="Pembe Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Pembe Kot Pantolon</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Pembe Kot Pantolon', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 23 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon23.jpeg" alt="Bej Lastikli Kumaş Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Bej Lastikli Kumaş Pantolon</h3>
+        <p>₺899</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Bej Beli Lastikli Pantolon', 899)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 24 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon24.jpeg" alt="Gri Kumaş Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Gri Kumaş Pantolon</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Gri Kumaş Pantolon', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 25 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon25.jpeg" alt="Skinny Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Skinny Kot Pantolon</h3>
+        <p>₺699</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Skinny Kot Pantolon', 699)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 26 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon26.jpeg" alt="Mavi Geniş Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mavi Geniş Pantolon</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mavi Geniş Pantolon', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 27 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon27.jpeg" alt="Siyah Kumaş Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Kumaş Pantolon</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Kumaş Pantolon', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 28 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon28.jpeg" alt="Yırtmaç Detaylı Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Yırtmaç Detaylı Kot Pantolon</h3>
+        <p>₺599</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Yırtmaç Detaylı Kot Pantolon', 599)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 29 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon29.jpeg" alt="Koyu Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Koyu Kot Pantolon</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Koyu Kot Pantolon', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Pantolon 30 -->
+      <div class="urun"data-kategori="pantolon">
+        <img src="img/pantolon30.jpeg" alt="Arazi Kot Pantolon" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Arazi Kot Pantolon</h3>
+        <p>₺749</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Arazi Kot Pantolon', 749)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filtrele() {
+      const secilenKategori = document.getElementById("kategori").value;
+      const urunler = document.querySelectorAll(".urun");
+
+      urunler.forEach(urun => {
+        const kategori = urun.getAttribute("data-kategori");
+
+        if (secilenKategori === "tum" || kategori === secilenKategori) {
+          urun.style.display = "block";
+        } else {
+          urun.style.display = "none";
+        }
+      });
+    }
+    function sepeteEkle(urunAdi, fiyat) {
+      let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+      
+      let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+      if (mevcutUrun) {
+        mevcutUrun.adet += 1;
+      } else {
+        sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+      }
+
+      localStorage.setItem("sepet", JSON.stringify(sepet));
+      alert(urunAdi + " sepete eklendi!");
+    }
+
+    function favorilereEkle(button) {
+      const urunDiv = button.closest('.urun');
+      const baslik = urunDiv.querySelector('h3').innerText;
+      const fiyat = urunDiv.querySelector('p').innerText;
+      const resim = urunDiv.querySelector('img').src;
+
+      button.classList.toggle('favori');
+      button.querySelector('i').classList.toggle('fa-solid');
+      button.querySelector('i').classList.toggle('fa-regular');
+
+      const urun = { baslik, fiyat, resim };
+      let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+      
+      const index = favoriler.findIndex(u => u.baslik === baslik);
+      if (index > -1) {
+          favoriler.splice(index, 1);
+      } else {
+          favoriler.push(urun);
+      }
+
+      localStorage.setItem('favoriler', JSON.stringify(favoriler));
+    }
+  </script>
+</body>
+</html>

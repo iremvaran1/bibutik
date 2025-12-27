@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Çanta Modelleri</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="tisort.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header h1 {
+      color: black;
+      text-align: center;
+      margin-top: 30px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .urunler-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 20px;
+    }
+    
+    .urunler {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin: 10px 0;
+    }
+
+    .urun p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .butonlar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .butonlar button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background-color: rgb(153, 12, 12);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+
+    .favori-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 28px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .favori-btn.favori {
+      color: red;
+    }
+
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    .hero{position:relative;overflow:hidden;height:300px;margin-top:16px}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+    .hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7)}
+    .hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;z-index:1}
+    .hero-content h2{font-size:2.5rem;margin-bottom:8px}
+    .hero-content p{font-size:1.1rem;margin-bottom:16px}
+    .hero-content .btn{background:var(--primary);color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;transition:background var(--transition)}
+    .hero-content .btn:hover{background:#e06e00}
+     
+  </style>
+</head>
+
+<body>
+
+  <script>
+    function favorilereEkle(button) {
+      button.classList.toggle('favori');
+      const icon = button.querySelector('i');
+      if (button.classList.contains('favori')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+      }
+    }
+
+    function sepeteEkle(urunAdi, fiyat) {
+      alert(urunAdi + " sepete eklendi! Fiyat: ₺" + fiyat);
+    }
+  </script>
+<!-- Filtreleme Çubuğu -->
+  <div class="filtre-container">
+    <label for="kategori">Filtrele:</label>
+    <select id="kategori" onchange="filtrele()">
+      <option value="tum">Tüm Ürünler</option>
+      <option value=" Kol Çantası">Kol Çantası</option>
+       <option value=" Çapraz Askılı">Çapraz askılı</option>
+
+
+    </select>
+  </div>
+  <!-- Sabit Butonlar -->
+  <div class="sabit-buton">
+    <a href="favoriler.html">❤ Favorilerim</a>
+    <a href="sepet.html">🛒 Sepetim</a>
+            <a href="siparis.html">Siparişlerim</a>
+
+  </div>
+<section class="hero">
+    
+    <div class="hero-content">
+      <h2>Dev İndirimler Başladı!</h2>
+      <p>Yüzlerce üründe %10-%70'e varan fırsatlar seni bekliyor.</p>
+    </div>
+  </section>
+  <header>
+    <h1>Çanta Modelleri</h1>
+  </header>
+>
+  
+  <div class="urunler">
+    <!-- Çanta 1 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk1.jpeg" alt="Bej Büyük Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Bej Büyük Çanta</h3>
+      <p>₺899</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Bej Büyük Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 2 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta2.jpeg" alt="Turuncu Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Turuncu Çanta</h3>
+      <p>₺699</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Turuncu Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 3 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta3.jpeg" alt="Siyah Büyük Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Büyük Çanta</h3>
+      <p>₺749</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Büyük Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 4 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta4.jpeg" alt="Kırmızı Crossbody Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Kırmızı Crossbody Çanta</h3>
+      <p>₺599</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Kırmızı Crossbody Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 5 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk2.jpeg" alt="Siyah Günlük Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Günlük Çantası</h3>
+      <p>₺849</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Günlük Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 6 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta6.jpeg" alt="Armine Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Armine Çanta</h3>
+      <p>₺649</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Armine Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 7 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta7.jpeg" alt="Siyah Özel Tasarım Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Özel Tasarım Çanta</h3>
+      <p>₺549</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Özel Tasarım Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 8 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta8.jpeg" alt="Kahverengi Kemer Detaylı Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Kahverengi Kemer Detaylı Çanta</h3>
+      <p>₺699</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Kahverengi Kemer Detaylı Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 9 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta9.jpeg" alt="Gri Clutch Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Gri Clutch Çanta</h3>
+      <p>₺499</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Gri Clutch Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 10 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta10.jpeg" alt="Bordo Deri Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Bordo Deri Çanta</h3>
+      <p>₺999</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Bordo Deri Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 11 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta11.jpeg" alt="Lacivert Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Lacivert Çanta</h3>
+      <p>₺599</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Lacivert Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 12 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk3.jpeg" alt="Kahverengi Hasır Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Kahverengi Hasır Çanta</h3>
+      <p>₺899</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Kahverengi Hasır Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 13 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta13.jpeg" alt="Siyah Cüzdanlı Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Cüzdanlı Çanta</h3>
+      <p>₺699</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Cüzdanlı Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 14 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta14.jpeg" alt="Krem Kutu Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Krem Kutu Çanta</h3>
+      <p>₺799</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Krem Kutu Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 15 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta15.jpeg" alt="Bordo Zincirli Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Bordo Zincirli Çanta</h3>
+      <p>₺749</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Bordo Zincirli Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 16 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta16.jpeg" alt="Siyah Chain Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Chain Çanta</h3>
+      <p>₺1099</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Chain Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 17 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk4.jpeg" alt="Krem Örgü Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Krem Örgü Çantası</h3>
+      <p>₺499</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Krem Örgü Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 18 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk5.jpeg" alt="Siyah Hobo Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Hobo Çanta</h3>
+      <p>₺899</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Hobo Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 19 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk6.jpeg" alt="Kahverengi Hasır Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Kahverengi Hasır Çanta</h3>
+      <p>₺799</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Kahverengi Hasır Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 20 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta20.jpeg" alt="Kahverengi Vintage Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Kahverengi Vintage Çanta</h3>
+      <p>₺949</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Kahverengi Vintage Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 21 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk7.jpeg" alt="Bordo Deri Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Bordo Deri Çanta</h3>
+      <p>₺599</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Bordo Deri Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 22 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta22.jpeg" alt="Kot İşlemeli Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Kot İşlemeli Çanta</h3>
+      <p>₺849</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Kot İşlemeli Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 23 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta23.jpeg" alt="Siyah Deri Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Siyah Deri Çanta</h3>
+      <p>₺499</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Siyah Deri Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 24 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk8.jpeg" alt="Örgü Beach Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Örgü Beach Çanta</h3>
+      <p>₺799</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Örgü Beach Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 25 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta25.jpeg" alt="Bej Beymen Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Bej Beymen Çanta</h3>
+      <p>₺649</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Bej Beymen Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 26 -->
+    <div class="urun"data-kategori=" Çapraz Askılı">
+      <div class="resim-kapsayici">
+        <img src="img/canta26.jpeg" alt="Guess Çanta Seti" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Guess Çanta Seti</h3>
+      <p>₺899</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Guess Çanta Seti')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 27 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta27.jpeg" alt="Beyaz Tote Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Beyaz Tote Çanta</h3>
+      <p>₺699</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Beyaz Tote Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 28 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk9.jpeg" alt="Hasır W Baskılı Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Hasır W Baskılı Çanta</h3>
+      <p>₺799</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Hasır W Baskılı Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 29 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/canta29.jpeg" alt="Pembe Mini Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Pembe Mini Çanta</h3>
+      <p>₺549</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Pembe Mini Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Çanta 30 -->
+    <div class="urun"data-kategori=" Kol Çantası">
+      <div class="resim-kapsayici">
+        <img src="img/gunluk10.jpeg" alt="Hasır Örgü Çanta" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <h3>Hasır Örgü Çanta</h3>
+      <p>₺749</p>
+      <div class="butonlar">
+        <button onclick="sepeteEkle('Hasır Örgü Çanta')">🛒 Sepete Ekle</button>
+      </div>
+    </div>
+  </div>
+
+ <script>
+  function filtrele() {
+      const secilenKategori = document.getElementById("kategori").value;
+      const urunler = document.querySelectorAll(".urun");
+
+      urunler.forEach(urun => {
+        const kategori = urun.getAttribute("data-kategori");
+
+        if (secilenKategori === "tum" || kategori === secilenKategori) {
+          urun.style.display = "block";
+        } else {
+          urun.style.display = "none";
+        }
+      });
+    }
+    function sepeteEkle(urunAdi, fiyat) {
+      let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+      
+      let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+      if (mevcutUrun) {
+        mevcutUrun.adet += 1;
+      } else {
+        sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+      }
+
+      localStorage.setItem("sepet", JSON.stringify(sepet));
+      alert(urunAdi + " sepete eklendi!");
+    }
+
+    function favorilereEkle(button) {
+      const urunDiv = button.closest('.urun');
+      const baslik = urunDiv.querySelector('h3').innerText;
+      const fiyat = urunDiv.querySelector('p').innerText;
+      const resim = urunDiv.querySelector('img').src;
+
+      button.classList.toggle('favori');
+      button.querySelector('i').classList.toggle('fa-solid');
+      button.querySelector('i').classList.toggle('fa-regular');
+
+      const urun = { baslik, fiyat, resim };
+      let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+      
+      const index = favoriler.findIndex(u => u.baslik === baslik);
+      if (index > -1) {
+          favoriler.splice(index, 1);
+      } else {
+          favoriler.push(urun);
+      }
+
+      localStorage.setItem('favoriler', JSON.stringify(favoriler));
+    }
+  </script>
+</body>
+</html>

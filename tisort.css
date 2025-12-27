@@ -1,0 +1,223 @@
+/* Sayfa genel düzeni */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+     background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center center;
+}
+
+/* Başlık */
+header h1 {
+    text-align: center;
+    font-size: 42px;
+    font-style: italic;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: white;
+    padding-top: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    margin-bottom: 30px;
+}
+
+/* Ürünler bölümü */
+/* Yeni eklenen container stili */
+/* Ürünler bölümü */
+.urunler-container {
+    display: grid;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.urunler {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+    margin: 50px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+  }
+  
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .urunler {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 680px) {
+    .urunler {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Diğer stiller aynı kalabilir */
+
+  .urun {
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.urun:hover {
+    transform: scale(1.03);
+}
+
+.urun img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Ürün adı ve fiyat */
+.urun h3 {
+    font-size: 1.1em;
+    margin: 15px 10px 5px;
+    color: #333;
+    text-align: center;
+}
+
+.urun p {
+    font-weight: bold;
+    color: #555;
+    margin: 0 10px 15px;
+    text-align: center;
+}
+
+/* Butonlar */
+.butonlar {
+    display: flex;
+    gap: 10px;
+    margin: 0 10px 15px;
+    padding: 0 10px;
+}
+
+.butonlar button {
+    flex: 1;
+    padding: 10px;
+    background-color: gray;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s;
+}
+
+.butonlar button:hover {
+    background-color: #333;
+}
+
+/* Favori butonu (kalp) */
+.favori-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    width: 30px;
+    height: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+.favori-btn.favori {
+    color: red;
+}
+
+/* Sepet butonu sabitlenmiş */
+.sepet-buton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: white;
+    color: #340e0e;
+    padding: 15px 20px;
+    font-size: 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.sepet-buton:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.07);
+}
+
+
+  
+    
+    .butonlar {
+        flex-direction: column;
+    }
+
+nav a {
+    text-decoration: none;
+    margin-right: 15px;
+    color: #333;
+    font-weight: bold;
+    font-size: 20px; /* Yazı büyüklüğü */
+    padding: 8px 12px; /* İç boşluk ekler (buton gibi görünmesini sağlar) */
+}
+
+nav a:hover {
+    color: red;
+}
+
+    .filtre-container {
+      margin: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+    }
+
+    .filtre-container label {
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .filtre-container select {
+      padding: 8px 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      cursor: pointer;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .filtre-container select:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+      outline: none;
+    }
+
+
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ 

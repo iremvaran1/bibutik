@@ -1,0 +1,77 @@
+/* Sayfanın tamamını ortalar */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    height: 100vh; 
+    background-color: #f8f9fa;
+    font-family: 'Arial', sans-serif;
+    flex-direction: column;
+    overflow-x: hidden; /* Yatay kaydırmayı engeller */
+}
+
+
+.container {
+    text-align: center;
+}
+
+
+body {
+    background-image: url('img/moda.jpg');
+    background-repeat: no-repeat;
+    background-position: center top; /* Görselin üst kısmını sabitle */
+    background-size: cover;
+}
+/* HTML ve body tam ekran ve kaydırılabilir */
+html, body {
+    height: 100%;
+    min-height: 200vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Başlık */
+header h1 {
+    text-align: center;
+    color: white;
+    padding-top: 30px;
+    text-shadow: 2px 2px 4px black;
+}
+
+
+.kategoriler {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 20px;
+    padding: 80px 20px;
+    flex-wrap: wrap;
+    margin-top: 50px; /* Başlık ile kategoriler arasına boşluk bırakır */
+    position: relative;
+    opacity: 0; /* İlk başta görünmemesi */
+    transform: translateY(100px); /* Aşağı kaydırılmış bir konumda başlasın */
+    transition: opacity 1s ease, transform 1s ease; /* Opaklık ve kayma efekti */
+}
+
+
+.kategori {
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 20px; /* Padding değerini artırdık */
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.85); /* Saydam beyaz */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 250px; /* Genişliği artırdık */
+    transition: transform 0.3s ease;
+}
+
+.kategori:hover {
+    transform: scale(1.05);
+}
+
+.kategori img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}

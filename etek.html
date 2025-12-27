@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Etek Modelleri</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="tisort.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header h1 {
+      color: black;
+      text-align: center;
+      margin-top: 30px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .urunler-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 20px;
+    }
+    
+    .urunler {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin: 10px 0;
+    }
+
+    .urun p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .butonlar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .butonlar button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background-color: rgb(125, 9, 9);
+      color: rgb(246, 244, 244);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+
+    .favori-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 28px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .favori-btn.favori {
+      color: red;
+    }
+
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    .hero{position:relative;overflow:hidden;height:300px;margin-top:16px}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+    .hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7)}
+    .hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;z-index:1}
+    .hero-content h2{font-size:2.5rem;margin-bottom:8px}
+    .hero-content p{font-size:1.1rem;margin-bottom:16px}
+    .hero-content .btn{background:var(--primary);color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;transition:background var(--transition)}
+    .hero-content .btn:hover{background:#e06e00}
+     
+  </style>
+</head>
+ 
+<body>
+
+  <script>
+    
+    function favorilereEkle(button) {
+      button.classList.toggle('favori');
+      const icon = button.querySelector('i');
+      if (button.classList.contains('favori')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+      }
+    }
+
+    function sepeteEkle(urunAdi, fiyat) {
+      alert(urunAdi + " sepete eklendi! Fiyat: ₺" + fiyat);
+    }
+  </script>
+
+  <!-- Filtreleme Çubuğu -->
+  <div class="filtre-container">
+    <label for="kategori">Filtrele:</label>
+    <select id="kategori" onchange="filtrele()">
+      <option value="tum">Tüm Ürünler</option>
+      <option value="mini">Mini</option>
+       <option value="midi">Midi</option>
+ 
+
+    </select>
+  </div>
+  <!-- Sabit Butonlar -->
+  <div class="sabit-buton">
+    <a href="favoriler.html">❤ Favorilerim</a>
+    <a href="sepet.html">🛒 Sepetim</a>
+            <a href="siparis.html">Siparişlerim</a>
+
+  </div>
+
+  <section class="hero">
+    
+    <div class="hero-content">
+      <h2>Dev İndirimler Başladı!</h2>
+      <p>Yüzlerce üründe %10-%70'e varan fırsatlar seni bekliyor.</p>
+    </div>
+  </section>
+  <header>
+    <h1>Etek Modelleri</h1>
+  </header>
+
+  <div class="urunler-container"> 
+    <div class="urunler">
+      <!-- Etek 1 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa9.jpeg" alt="Füme Pileli Şort Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Füme Pileli Şort Etek</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Füme Pileli Şort Etek', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 2 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek2.jpeg" alt="Midi Kırmızı Çicekli Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Midi Kırmızı Çicekli Etek</h3>
+        <p>₺399</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Midi Kırmızı Çicekli Etek', 399)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 3 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek3.jpeg" alt="Siyah Çicekli Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Çicekli Etek</h3>
+        <p>₺349</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Çicekli Etek', 349)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 4 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek4.jpeg" alt="Beyaz Şifon Midi Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Şifon Midi Etek</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Şifon Midi Etek', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 5 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek5.jpeg" alt="Siyah Jarse Pilili Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Jarse Pilili Etek</h3>
+        <p>₺379</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Jarse Pilili Etek', 379)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 6 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek6.jpeg" alt="Camel Uzun Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Camel Uzun Etek</h3>
+        <p>₺459</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Camel Uzun Etek', 459)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 7 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek7.jpeg" alt="Siyah Fırfırlı Uzun Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Fırfırlı Uzun Etek</h3>
+        <p>₺329</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Fırfırlı Uzun Etek', 329)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 8 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek8.jpeg" alt="Yırtmaçlı Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Yırtmaçlı Etek</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Yırtmaçlı Etek', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 9 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa8.jpeg" alt="Beyaz Mini Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Mini Etek</h3>
+        <p>₺399</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Mini Etek', 399)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 10 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek10.jpeg" alt="Etnik Uzun Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Etnik Uzun Etek</h3>
+        <p>₺479</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Etnik Uzun Etek', 479)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 11 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek11.jpeg" alt="Siyah Beyaz Desenli Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Beyaz Desenli Etek</h3>
+        <p>₺349</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Beyaz Desenli Etek', 349)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 12 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa5.jpeg" alt="Kot Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kot Etek</h3>
+        <p>₺299</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kot Etek', 299)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 13 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek13.jpeg" alt="Kahverengi Yüksek Bel Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kahverengi Yüksek Bel Etek</h3>
+        <p>₺379</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kahverengi Yüksek Bel Etek', 379)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 14 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek14.jpeg" alt="Kareli Midi Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kareli Midi Etek</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kareli Midi Etek', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 15 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek15.jpeg" alt="Şifon Tül Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Şifon Tül Etek</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Şifon Tül Etek', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 16 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek16.jpeg" alt="Haki Uzun Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Haki Uzun Etek</h3>
+        <p>₺349</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Haki Uzun Etek', 349)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 17 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa6.jpeg" alt="Mini Kot Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mini Kot Etek</h3>
+        <p>₺399</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mini Kot Etek', 399)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 18 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek18.jpeg" alt="Pembe Prenses Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Pembe Prenses Etek</h3>
+        <p>₺369</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Pembe Prenses Etek', 369)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 19 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek19.jpeg" alt="Uzun Kot Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Uzun Kot Etek</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Uzun Kot Etek', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 20 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa4.jpeg" alt="Siyah Deri Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Deri Etek</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Deri Etek', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 21 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek21.jpeg" alt="Uzun Siyah Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Uzun Siyah Etek</h3>
+        <p>₺349</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Uzun Siyah Etek', 349)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 22 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek22.jpeg" alt="Siyah Pileli Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Pileli Etek</h3>
+        <p>₺449</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Pileli Etek', 449)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 23 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek23.jpeg" alt="Uzun Kot Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Uzun Kot Etek</h3>
+        <p>₺399</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Uzun Kot Etek', 399)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 24 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa3.jpeg" alt="Siyah Mini Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Mini Etek</h3>
+        <p>₺379</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Mini Etek', 379)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 25 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek25.jpeg" alt="Uzun Yırtmaçlı Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Uzun Yırtmaçlı Etek</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Uzun Yırtmaçlı Etek', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 26 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek26.jpeg" alt="Siyah Saten Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Saten Etek</h3>
+        <p>₺549</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Saten Etek', 549)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 27 -->
+      <div class="urun"data-kategori="mini">
+        <img src="img/kisa7.jpeg" alt="Tül Katmanlı Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Tül Katmanlı Etek</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Tül Katmanlı Etek', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 28 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek28.jpeg" alt="Pembe Balon Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Pembe Balon Etek</h3>
+        <p>₺399</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Pembe Balon Etek', 399)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 29 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek29.jpeg" alt="Gri Yırtmaçlı Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Gri Yırtmaçlı Etek</h3>
+        <p>₺379</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Gri Yırtmaçlı Etek', 379)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Etek 30 -->
+      <div class="urun"data-kategori="midi">
+        <img src="img/etek30.jpeg" alt="Siyah Tüllü Etek" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Tüllü Etek</h3>
+        <p>₺499</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Tüllü Etek', 499)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filtrele() {
+      const secilenKategori = document.getElementById("kategori").value;
+      const urunler = document.querySelectorAll(".urun");
+
+      urunler.forEach(urun => {
+        const kategori = urun.getAttribute("data-kategori");
+
+        if (secilenKategori === "tum" || kategori === secilenKategori) {
+          urun.style.display = "block";
+        } else {
+          urun.style.display = "none";
+        }
+      });
+    }
+    function sepeteEkle(urunAdi, fiyat) {
+      let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+      
+      let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+      if (mevcutUrun) {
+        mevcutUrun.adet += 1;
+      } else {
+        sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+      }
+
+      localStorage.setItem("sepet", JSON.stringify(sepet));
+      alert(urunAdi + " sepete eklendi!");
+    }
+
+    function favorilereEkle(button) {
+      const urunDiv = button.closest('.urun');
+      const baslik = urunDiv.querySelector('h3').innerText;
+      const fiyat = urunDiv.querySelector('p').innerText;
+      const resim = urunDiv.querySelector('img').src;
+
+      button.classList.toggle('favori');
+      button.querySelector('i').classList.toggle('fa-solid');
+      button.querySelector('i').classList.toggle('fa-regular');
+
+      const urun = { baslik, fiyat, resim };
+      let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+      
+      const index = favoriler.findIndex(u => u.baslik === baslik);
+      if (index > -1) {
+          favoriler.splice(index, 1);
+      } else {
+          favoriler.push(urun);
+      }
+
+      localStorage.setItem('favoriler', JSON.stringify(favoriler));
+    }
+  </script>
+</body>
+</html>

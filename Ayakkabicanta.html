@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayakkabicanta</title>
+    <link rel="stylesheet" href="ayakkabicanta.css">
+</head>
+<body>
+    <header>
+    </header>
+
+    <div class="kategoriler">
+        <div class="kategori">
+            <h2>Çanta</h2>
+            <a href="canta.html">
+                <img src="img/canta10.jpeg" alt="Elbise">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Spor</h2>
+            <a href="ayakkabi.html">
+                <img src="img/spor8.jpeg" alt="Etek">
+            </a>
+        </div>
+
+        <div class="kategori">
+            <h2>Topuklu</h2>
+            <a href="ayakkabi.html">
+                <img src="img/topuklu1.jpeg" alt="Tişört">
+            </a>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Kodu -->
+    <script>
+        
+        window.addEventListener('scroll', function() {
+            var kategoriler = document.querySelector('.kategoriler');
+            var scrollPosition = window.scrollY;
+
+            // Sayfa 200px kadar kaydırıldığında kategoriler görünür olsun
+            if (scrollPosition > 200) {
+                kategoriler.style.opacity = 1;  
+                kategoriler.style.transform = 'translateY(0)'; // Yukarı doğru kaydır
+            } else {
+                kategoriler.style.opacity = 0;  // Gizle
+                kategoriler.style.transform = 'translateY(100px)'; // Aşağıda bırak
+            }
+        });
+    </script>
+
+</body>
+</html>

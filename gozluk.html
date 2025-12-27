@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="tisort.css">
+  <style>
+    header h1 {
+      color: black;
+      text-align: center;
+      margin-top: 30px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    /* Ürünler bölümünü grid ile düzenle */
+    .urunler {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 sütunlu düzen */
+      gap: 40px;
+      margin: 50px auto;
+      max-width: 1200px;
+    }
+
+    .urun {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin: 10px 0;
+    }
+
+    .urun p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .butonlar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+     .butonlar button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background-color: rgb(125, 9, 9);
+      color: rgb(246, 244, 244);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+/* Kalp butonu */
+.favori-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgb(255, 255, 255);
+      border: none;
+      border-radius: 50%;
+      font-size: 28px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgb(0, 0, 0);
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .favori-btn.favori {
+      color: rgb(200, 20, 20);
+    }
+
+    /* Sabit Üst Butonlar */
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    .hero{position:relative;overflow:hidden;height:300px;margin-top:16px}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+    .hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7)}
+    .hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;z-index:1}
+    .hero-content h2{font-size:2.5rem;margin-bottom:8px}
+    .hero-content p{font-size:1.1rem;margin-bottom:16px}
+    .hero-content .btn{background:var(--primary);color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;transition:background var(--transition)}
+    .hero-content .btn:hover{background:#e06e00}
+     
+  </style>
+</head>
+
+<body>
+
+  <script>
+    function favorilereEkle(button) {
+      button.classList.toggle('favori');
+      const icon = button.querySelector('i');
+      if (button.classList.contains('favori')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+      }
+    }
+
+    function sepeteEkle(urunAdi, fiyat) {
+      alert(`${urunAdi} sepete eklendi! Fiyat: ₺${fiyat}`);
+    }
+  </script>
+  <!-- Filtreleme Çubuğu -->
+  <div class="filtre-container">
+    <label for="kategori">Filtrele:</label>
+    <select id="kategori" onchange="filtrele()">
+      <option value="tum">Tüm Ürünler</option>
+         
+
+
+    </select>
+    </div>
+<!-- Sabit Butonlar -->
+<div class="sabit-buton">
+  <a href="favoriler.html">❤️ Favorilerim</a>
+  <a href="sepet.html">🛒 Sepetim</a>
+  <a href="siparis.html">Siparişlerim</a>
+
+</div>
+
+  <section class="hero">
+    
+    <div class="hero-content">
+      <h2>Dev İndirimler Başladı!</h2>
+      <p>Yüzlerce üründe %10-%70'e varan fırsatlar seni bekliyor.</p>
+    </div>
+  </section>
+<body>
+    
+  </header>
+  <header>
+    <h1> Gözlük Modelleri</h1>
+  </header>
+
+  <div class="urunler-contanier"> 
+  <div class="urunler">
+   
+    <div class="urun">
+      <img src="img/gozluk1.png" alt="Klasik Gözlük" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Klasik Gözlük</h3>
+      <p>₺299</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Klasik Gözlük', 299)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 2 -->
+    <div class="urun">
+      <img src="img/gozluk2.png" alt="Spor Gözlük" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Spor Gözlük</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 3 -->
+    <div class="urun">
+      <img src="img/gozluk3.png" alt="Oval Gözlük" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Oval Gözlük</h3>
+      <p>₺399</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Oval Gözlük', 399)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 4 -->
+    <div class="urun">
+      <img src="img/gozluk4.png" alt="Spor Gözlük" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Spor Gözlük</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 5 -->
+    <div class="urun">
+      <img src="img/gozluk5.png" alt="Spor Gözlük" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Spor Gözlük</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+
+    <!-- Ürün 6 -->
+    <div class="urun">
+      <img src="img/gozluk6.png" alt="Spor Gözlük" />
+      <button class="favori-btn" onclick="favorilereEkle(this)">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <h3>Spor Gözlük</h3>
+      <p>₺349</p>
+      <div class="butonlar">
+         <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+      </div>
+    </div>
+ 
+
+
+  
+  <div class="urun">
+    <img src="img/gozluk7.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk8.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk9.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk10.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk11.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk12.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk13.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk14.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk15.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk16.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+
+  
+  <div class="urun">
+    <img src="img/gozluk17.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk18.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk19.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk20.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk21.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk22.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk23.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk24.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk25.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk26.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk27.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk28.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk29.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+  
+  <div class="urun">
+    <img src="img/gozluk30.png" alt="Spor Gözlük" />
+    <button class="favori-btn" onclick="favorilereEkle(this)">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <h3>Spor Gözlük</h3>
+    <p>₺349</p>
+    <div class="butonlar">
+       <button onclick="sepeteEkle('Spor Gözlük', 349)">Sepete Ekle</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Satın al butonuna tıklandığında gösterilecek form -->
+<div id="odemeFormu" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+background-color: white; padding: 30px; box-shadow: 0 0 15px rgba(0,0,0,0.3); border-radius: 10px; z-index: 999;">
+  <h3>Adres ve Ödeme Bilgileri</h3>
+  <label>Ad Soyad:</label><br>
+  <input type="text" id="adsoyad" required><br><br>
+
+  <label>Adres:</label><br>
+  <textarea id="adres" rows="3" required></textarea><br><br>
+
+  <label>Kart Numarası:</label><br>
+  <input type="text" id="kart" placeholder="0000 0000 0000 0000" required><br><br>
+
+  <label>Son Kullanma Tarihi:</label><br>
+  <input type="text" id="skt" placeholder="MM/YY" required><br><br>
+
+  <label>CVV:</label><br>
+  <input type="text" id="cvv" placeholder="123" required><br><br>
+
+  <button onclick="odemeTamamla()">Ödemeyi Tamamla</button>
+  <button onclick="formuKapat()">İptal</button>
+</div>
+
+  <script>
+   
+   function filtrele() {
+      const secilenKategori = document.getElementById("kategori").value;
+      const urunler = document.querySelectorAll(".urun");
+
+      urunler.forEach(urun => {
+        const kategori = urun.getAttribute("data-kategori");
+
+        if (secilenKategori === "tum" || kategori === secilenKategori) {
+          urun.style.display = "block";
+        } else {
+          urun.style.display = "none";
+        }
+      });
+    }
+   
+
+function favorilereEkle(button) {
+    const urunDiv = button.closest('.urun');
+    const baslik = urunDiv.querySelector('h3').innerText;
+    const fiyat = urunDiv.querySelector('p').innerText;
+    const resim = urunDiv.querySelector('img').src;
+
+    // Kalp ikonunu kırmızı yapmak için class toggle
+    button.classList.toggle('favori');
+    button.querySelector('i').classList.toggle('fa-solid');
+    button.querySelector('i').classList.toggle('fa-regular');
+
+    const urun = { baslik, fiyat, resim };
+
+    // Mevcut favoriler
+    let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+
+    // Ürün zaten varsa çıkar, yoksa ekle
+    const index = favoriler.findIndex(u => u.baslik === baslik);
+    if (index > -1) {
+        favoriler.splice(index, 1); // çıkar
+    } else {
+        favoriler.push(urun); // ekle
+    }
+
+    localStorage.setItem('favoriler', JSON.stringify(favoriler));
+}
+ 
+ 
+function sepeteEkle(urunAdi, fiyat) {
+  let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+
+  // Eğer ürün zaten varsa adet artır
+  let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+  if (mevcutUrun) {
+    mevcutUrun.adet += 1;
+  } else {
+    sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+  }
+
+  localStorage.setItem("sepet", JSON.stringify(sepet));
+  alert(urunAdi + " sepete eklendi!");
+}
+  </script>
+</body>
+</html>

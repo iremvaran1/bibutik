@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sipariş Geçmişi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-image: url('img/bibutikarkaplan.png');
+      background-size: cover; /* Resmi sayfaya sığdırmak için */
+      background-position: center; /* Resmi ortalamak için */
+      background-attachment: fixed; /* Arka planın kaydırılmaması için */
+    }
+
+    header h1 {
+      color: black;
+      text-align: center; /* Başlığı ortala */
+      margin-top: 100px; /* Başlık ile üst kısım arasına boşluk ekle */
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .siparis {
+      background-color: white;
+      border: 1px solid #ddd;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .siparis h3 {
+      margin-top: 0;
+    }
+
+    .urun-listesi {
+      margin-top: 10px;
+    }
+
+    .urun {
+      margin-left: 15px;
+    }
+
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📦 Sipariş Geçmişi</h1>
+  </header>
+  <div id="siparisler"></div>
+
+  <script>
+    const siparisler = JSON.parse(localStorage.getItem("siparisler")) || [];
+    const alan = document.getElementById("siparisler");
+
+    if (siparisler.length === 0) {
+      alan.innerHTML = "<p>Henüz bir siparişiniz bulunmamaktadır.</p>";
+    } else {
+      siparisler.forEach((siparis, index) => {
+        const div = document.createElement("div");
+        div.className = "siparis";
+
+        let urunlerHTML = "";
+        siparis.urunler.forEach(urun => {
+          urunlerHTML += `<div class="urun">- ${urun.ad} (₺${urun.fiyat}) x ${urun.adet}</div>`;
+        });
+
+        div.innerHTML = `
+          <h3>Sipariş ${index + 1}</h3>
+          <p><strong>Tarih:</strong> ${siparis.tarih}</p>
+          <p><strong>Ad Soyad:</strong> ${siparis.adsoyad}</p>
+          <p><strong>Adres:</strong> ${siparis.adres}</p>
+          <div class="urun-listesi">${urunlerHTML}</div>
+        `;
+        alan.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>

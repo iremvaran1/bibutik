@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tişört Modelleri</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="tisort.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header h1 {
+      color: black;
+      text-align: center;
+      margin-top: 30px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .urunler-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 20px;
+    }
+    
+    .urunler {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .urun img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .urun h3 {
+      margin: 10px 0;
+    }
+
+    .urun p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .butonlar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .butonlar button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      background-color: rgb(125, 9, 9);
+      color: rgb(246, 244, 244);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .butonlar button:hover {
+      background-color: #444;
+    }
+
+    .favori-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 28px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .favori-btn.favori {
+      color: red;
+    }
+
+    .sabit-buton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 15px;
+    }
+
+    .sabit-buton a {
+      text-decoration: none;
+      padding: 12px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .sabit-buton a:hover {
+      background-color: red;
+    }
+    .hero{position:relative;overflow:hidden;height:300px;margin-top:16px}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+    .hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7)}
+    .hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;z-index:1}
+    .hero-content h2{font-size:2.5rem;margin-bottom:8px}
+    .hero-content p{font-size:1.1rem;margin-bottom:16px}
+    .hero-content .btn{background:var(--primary);color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;transition:background var(--transition)}
+    .hero-content .btn:hover{background:#e06e00}
+     
+  </style>
+</head>
+
+<body>
+
+  <script>
+    function favorilereEkle(button) {
+      button.classList.toggle('favori');
+      const icon = button.querySelector('i');
+      if (button.classList.contains('favori')) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+      } else {
+        icon.classList.remove('fa-solid');
+        icon.classList.add('fa-regular');
+      }
+    }
+
+    function sepeteEkle(urunAdi, fiyat) {
+      alert(urunAdi + " sepete eklendi! Fiyat: ₺" + fiyat);
+    }
+
+  </script>
+<!-- Filtreleme Çubuğu -->
+  <div class="filtre-container">
+    <label for="kategori">Filtrele:</label>
+    <select id="kategori" onchange="filtrele()">
+      <option value="tum">Tüm Ürünler</option>
+        <option value="oversize">Oversize</option>
+              <option value="crop">Crop</option>
+
+
+    </select>
+  </div>
+  <!-- Sabit Butonlar -->
+  <div class="sabit-buton">
+    <a href="favoriler.html">❤ Favorilerim</a>
+    <a href="sepet.html">🛒 Sepetim</a>
+            <a href="siparis.html">Siparişlerim</a>
+
+  </div>
+
+<div class="top-bar">
+       <div class="sabit-buton">
+  <!-- Gerekirse buraya logo, kullanıcı adı, giriş çıkış linkleri de eklenebilir -->
+</div>
+
+
+
+  <section class="hero">
+    
+    <div class="hero-content">
+      <h2>Dev İndirimler Başladı!</h2>
+      <p>Yüzlerce üründe %10-%70'e varan fırsatlar seni bekliyor.</p>
+    </div>
+  </section>
+
+  <header>
+    <h1>Tişört Modelleri</h1>
+  </header>
+  <div class="urunler-container"> 
+    <div class="urunler">
+      <!-- Tişört 1 -->
+      <div class="urun"data-kategori="oversize" >
+        <img src="img/tisort1.jpeg" alt="Beyaz Basic Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Basic Tişört</h3>
+        <p>₺199</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Basic Tişört', 199)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 2 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort2.jpeg" alt="Siyah Oversize Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Oversize Tişört</h3>
+        <p>₺249</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Oversize Tişört', 249)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 3 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort3.jpeg" alt="Kırmızı Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kırmızı Baskılı Tişört</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kırmızı Baskılı Tişört', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 4 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort4.jpeg" alt="Mavi Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mavi Baskılı Tişört</h3>
+        <p>₺209</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mavi Baskılı Tişört', 209)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 5 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort5.jpeg" alt="Kahverengi Oversize Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kahverengi Oversize Tişört</h3>
+        <p>₺500</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kahverengi Oversize Tişört', 500)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 6 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort6.jpeg" alt="Lacivert Bisiklet Yaka Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Lacivert Bisiklet Yaka Tişört</h3>
+        <p>₺219</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Lacivert Bisiklet Yaka Tişört', 219)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 7 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort7.jpeg" alt="Kelebek Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kelebek Baskılı Tişört</h3>
+        <p>₺211</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kelebek Baskılı Tişört', 211)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 8 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort8.jpeg" alt="Beyaz Tasarım Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Tasarım Tişört</h3>
+        <p>₺269</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Tasarım Tişört', 269)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 9 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort9.jpeg" alt="Beyaz Logo Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Logo Baskılı Tişört</h3>
+        <p>₺459</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Logo Baskılı Tişört', 459)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 10 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop1.jpeg" alt="Siyah Çizgili Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Çizgili Crop</h3>
+        <p>₺209</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Çizgili Crop', 209)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 11 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop2.jpeg" alt="Yeşil Uzun Kollu Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Yeşil Uzun Kollu Crop</h3>
+        <p>₺379</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Yeşil Uzun Kollu Crop', 379)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 12 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop3.jpeg" alt="Beyaz Uzun Kollu Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Uzun Kollu Crop</h3>
+        <p>₺649</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Uzun Kollu Crop', 649)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 13 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop4.jpeg" alt="Siyah Crop Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Crop Tişört</h3>
+        <p>₺129</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Crop Tişört', 129)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 14 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/tisort14.jpeg" alt="CK Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>CK Baskılı Tişört</h3>
+        <p>₺859</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('CK Baskılı Tişört', 859)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 15 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/tisort15.jpeg" alt="Kırmızı Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kırmızı Crop</h3>
+        <p>₺239</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kırmızı Crop', 239)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 16 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop5.jpeg" alt="Siyah Tül Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Tül Tişört</h3>
+        <p>₺699</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Tül Tişört', 699)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 17 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop6.jpeg" alt="Beyaz Fermuarlı Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Fermuarlı Crop</h3>
+        <p>₺1219</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Fermuarlı Crop', 1219)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 18 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop11.jpeg" alt="Beyaz Askıklı Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Askıklı Crop</h3>
+        <p>₺429</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Askıklı Crop', 429)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 19 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop10.jpeg" alt="Bej Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Bej Crop</h3>
+        <p>₺249</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Bej Crop', 249)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 20 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop9.jpeg" alt="Mavi Askıklı Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mavi Askıklı Crop</h3>
+        <p>₺369</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mavi Askıklı Crop', 369)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 21 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/tisort21.jpeg" alt="Siyah Omuz Detaylı Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Omuz Detaylı Crop</h3>
+        <p>₺299</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Omuz Detaylı Crop', 299)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 22 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop8.jpeg" alt="Mavi İp Detaylı Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mavi İp Detaylı Crop</h3>
+        <p>₺579</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mavi İp Detaylı Crop', 579)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 23 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/tisort23.jpeg" alt="Siyah Levis Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Levis Baskılı Tişört</h3>
+        <p>₺319</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Levis Baskılı Tişört', 319)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 24 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort24.jpeg" alt="Siyah Graphic Baskılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Siyah Graphic Baskılı Tişört</h3>
+        <p>₺299</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Siyah Graphic Baskılı Tişört', 299)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 25 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort25.jpeg" alt="Turuncu Oversize Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Turuncu Oversize Tişört</h3>
+        <p>₺259</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Turuncu Oversize Tişört', 259)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 26 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort26.jpeg" alt="Pembe Oversize Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Pembe Oversize Tişört</h3>
+        <p>₺539</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Pembe Oversize Tişört', 539)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 27 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort27.jpeg" alt="Yeşil V Yaka Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Yeşil V Yaka Tişört</h3>
+        <p>₺409</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Yeşil V Yaka Tişört', 409)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 28 -->
+      <div class="urun"data-kategori="oversize">
+        <img src="img/tisort28.jpeg" alt="Mavi Yazılı Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Mavi Yazılı Tişört</h3>
+        <p>₺379</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Mavi Yazılı Tişört', 379)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 29 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/crop7.jpeg" alt="Beyaz Tasarım Crop" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Beyaz Tasarım Crop</h3>
+        <p>₺269</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Beyaz Tasarım Crop', 269)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+
+      <!-- Tişört 30 -->
+      <div class="urun"data-kategori="crop">
+        <img src="img/tisort30.jpeg" alt="Kahverengi Crop Tişört" />
+        <button class="favori-btn" onclick="favorilereEkle(this)">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <h3>Kahverengi Crop Tişört</h3>
+        <p>₺249</p>
+        <div class="butonlar">
+          <button onclick="sepeteEkle('Kahverengi Crop Tişört', 249)">🛒 Sepete Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filtrele() {
+      const secilenKategori = document.getElementById("kategori").value;
+      const urunler = document.querySelectorAll(".urun");
+
+      urunler.forEach(urun => {
+        const kategori = urun.getAttribute("data-kategori");
+
+        if (secilenKategori === "tum" || kategori === secilenKategori) {
+          urun.style.display = "block";
+        } else {
+          urun.style.display = "none";
+        }
+      });
+    }
+    function sepeteEkle(urunAdi, fiyat) {
+      let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+      
+      let mevcutUrun = sepet.find(item => item.ad === urunAdi);
+      if (mevcutUrun) {
+        mevcutUrun.adet += 1;
+      } else {
+        sepet.push({ ad: urunAdi, fiyat: fiyat, adet: 1 });
+      }
+
+      localStorage.setItem("sepet", JSON.stringify(sepet));
+      alert(urunAdi + " sepete eklendi!");
+    }
+
+    function favorilereEkle(button) {
+      const urunDiv = button.closest('.urun');
+      const baslik = urunDiv.querySelector('h3').innerText;
+      const fiyat = urunDiv.querySelector('p').innerText;
+      const resim = urunDiv.querySelector('img').src;
+
+      button.classList.toggle('favori');
+      button.querySelector('i').classList.toggle('fa-solid');
+      button.querySelector('i').classList.toggle('fa-regular');
+
+      const urun = { baslik, fiyat, resim };
+      let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+      
+      const index = favoriler.findIndex(u => u.baslik === baslik);
+      if (index > -1) {
+          favoriler.splice(index, 1);
+      } else {
+          favoriler.push(urun);
+      }
+
+      localStorage.setItem('favoriler', JSON.stringify(favoriler));
+    }
+  </script>
+</body>
+</html>
